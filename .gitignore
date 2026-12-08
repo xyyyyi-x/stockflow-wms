@@ -1,0 +1,32 @@
+# build output
+target/
+dist/
+*.class
+
+# dependencies
+node_modules/
+
+# local environment and secrets
+.env
+.env.*
+!.env.example
+application-local.yml
+application-prod.yml
+*.local.yml
+
+# logs and temporary files
+logs/
+*.log
+*.tmp
+*.tsbuildinfo
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# local database dumps
+*.sql.gz
+*.dump

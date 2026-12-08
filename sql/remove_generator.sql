@@ -1,0 +1,8 @@
+SET FOREIGN_KEY_CHECKS = 0;
+
+DELETE FROM `sys_role_menu` WHERE `menu_id` IN (115, 1055, 1056, 1057, 1058, 1059, 1060);
+DELETE FROM `sys_menu` WHERE `menu_id` IN (115, 1055, 1056, 1057, 1058, 1059, 1060);
+DROP TABLE IF EXISTS `gen_table_column`;
+DROP TABLE IF EXISTS `gen_table`;
+
+SET FOREIGN_KEY_CHECKS = 1;

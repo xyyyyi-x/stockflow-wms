@@ -1,0 +1,50 @@
+# 公共基础测试 profile：真实 MySQL 5.7 + 隔离 Redis DB 15
+# 密码只从环境变量读取，不提交到仓库。
+spring:
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    dynamic:
+      p6spy: false
+      primary: master
+      strict: false
+      datasource:
+        master:
+          type: ${spring.datasource.type}
+          driverClassName: com.mysql.cj.jdbc.Driver
+          url: ${WMS_TEST_DB_URL:jdbc:mysql://127.0.0.1:13306/wms_test?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8&autoReconnect=true&rewriteBatchedStatements=true}
+          username: ${WMS_TEST_DB_USERNAME:root}
+          password: ${WMS_TEST_DB_PASSWORD:}
+      hikari:
+        maxPoolSize: 30
+        minIdle: 5
+        connectionTimeout: 30000
+        validationTimeout: 5000
+        idleTimeout: 600000
+        maxLifetime: 1800000
+  data:
+    redis:
+      host: ${WMS_TEST_REDIS_HOST:127.0.0.1}
+      port: ${WMS_TEST_REDIS_PORT:16379}
+      database: ${WMS_TEST_REDIS_DATABASE:15}
+      timeout: 10s
+      ssl.enabled: false
+
+redisson:
+  keyPrefix: "wms-test:"
+  threads: 2
+  nettyThreads: 2
+  singleServerConfig:
+    clientName: ${ruoyi.name}
+    connectionMinimumIdleSize: 1
+    connectionPoolSize: 4
+    idleConnectionTimeout: 10000
+    timeout: 3000
+    subscriptionConnectionPoolSize: 4
+
+captcha:
+  enable: false
+
+logging:
+  level:
+    com.ruoyi: warn
+    com.ruoyi.wms: info
